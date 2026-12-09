@@ -15,6 +15,13 @@
     "proto": "proto pin node latest --resolve --tool-native && proto pin npm latest --resolve --tool-native && git status"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/view": "^6.44.2",
+    "codemirror": "^6.0.2",
+    "normalize.css": "^8.0.1",
     "vue": "^3.5.47",
     "vue-options-api-constants-plugin": "^1.0.3"
   },

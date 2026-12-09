@@ -1,6 +1,24 @@
 :root {
   --bg: #223;
   --text: #CCD;
+  --header: #334;
+
+  /* Syntax highlighting colors */
+  --syntax-comment: hsl(from rebeccapurple h 20% 45% / alpha);
+  --syntax-keyframes: hsl(from rebeccapurple h s calc(l + 12) / alpha);
+  --syntax-number: hsl(from rebeccapurple calc(h + 180) s calc(l - 12) / alpha);
+  --syntax-number-darker: hsl(from var(--hljs-number) h s calc(l - 6) / alpha);
+  --syntax-string: hsl(from rebeccapurple calc(h + 310) s 50% / alpha);
+  --syntax-symbol: hsl(from rebeccapurple calc(h + 80) s 40% / alpha);
+  --syntax-tag: hsl(from rebeccapurple calc(h + 50) calc(s + 5) 43% / alpha);
+
+  --hljs-keyframes: var(--syntax-keyframes);
+  --hljs-comment: var(--syntax-comment);
+  --hljs-number: var(--syntax-number);
+  --hljs-number-darker: var(--syntax-number-darker);
+  --hljs-string: var(--syntax-string);
+  --hljs-symbol: var(--syntax-symbol);
+  --hljs-tag: var(--syntax-tag);
 }
 
 *,
@@ -12,4 +30,27 @@
 body {
   background: var(--bg);
   color: var(--text);
+  font-family: sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--header);
+}
+h1 {
+  margin: 0;
+}
+button {
+  border-radius: 0px;
+  background: transparent;
+  border: 2px solid var(--text);
+  padding: 4px 10px;
+  color: var(--text);
+  &:hover {
+    background: #FFF4;
+  }
+  &:focus {
+    background: #FFF2;
+  }
 }
