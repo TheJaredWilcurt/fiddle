@@ -1,2 +1,2 @@
-export const APP_NAME = 'Fiddle';
+export const APP_NAME = 'TJW Fiddle';
 export const END_SCRIPT = '</script>';
