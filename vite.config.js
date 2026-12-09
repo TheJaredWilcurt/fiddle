@@ -24,6 +24,10 @@ const config = defineConfig({
               name: 'normalize-css'
             },
             {
+              test: /node_modules\/@codemirror\/state/,
+              name: 'codemirror-state'
+            },
+            {
               test: /node_modules\/@codemirror\/view/,
               name: 'codemirror-view'
             },
