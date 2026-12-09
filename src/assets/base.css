@@ -3,6 +3,8 @@
   --text: #CCD;
   --header: #334;
 
+  --default-height: 320px;
+
   /* Syntax highlighting colors */
   --syntax-comment: hsl(from rebeccapurple h 20% 45% / alpha);
   --syntax-keyframes: hsl(from rebeccapurple h s calc(l + 12) / alpha);
