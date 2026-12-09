@@ -8,6 +8,7 @@ import vueDevTools from 'vite-plugin-vue-devtools';
 import vueDevToolsAccessibility from 'vue-dev-tools-accessibility';
 
 const config = defineConfig({
+  base: '/fiddle',
   plugins: [
     vue(),
     vueDevTools({
