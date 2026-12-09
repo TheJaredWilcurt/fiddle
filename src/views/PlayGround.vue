@@ -9,11 +9,13 @@
         v-model="html"
         id="html-input"
         language="html"
+        @run="cache"
       />
       <CodeMirror
         v-model="css"
         id="css-input"
         language="css"
+        @run="cache"
       />
     </div>
     <div class="playground-group">
@@ -21,6 +23,7 @@
         v-model="js"
         id="js-input"
         language="js"
+        @run="cache"
       />
       <iframe :srcdoc="cached" resize></iframe>
     </div>
@@ -52,15 +55,20 @@ export default {
   },
   data: function () {
     return {
-      html: '<h1 id="cow">text</h1>',
-      css: 'body {\n  background: #000;\n  color: #FFF;\n}',
-      js: 'document.getElementById("cow").innerText = "moo";',
+      html: '',
+      css: '',
+      js: '',
       cached: ''
     };
   },
   methods: {
     cache: function () {
       this.cached = this.page;
+    },
+    autoRun: function () {
+      if (!this.js) {
+        this.cache();
+      }
     },
     urlEncode: function (data) {
       const buffer = strToU8(data);
@@ -77,17 +85,18 @@ export default {
       }
       return decodeURIComponent(escape(binary));
     },
+    setOrClearParam: function (url, value, key) {
+      if (value) {
+        url.searchParams.set(key, this.urlEncode(value));
+      } else {
+        url.searchParams.delete(key);
+      }
+    },
     setUrlParams: function () {
       const url = new URL(window.location);
-      if (this.html) {
-        url.searchParams.set('h', this.urlEncode(this.html));
-      }
-      if (this.css) {
-        url.searchParams.set('c', this.urlEncode(this.css));
-      }
-      if (this.js) {
-        url.searchParams.set('j', this.urlEncode(this.js));
-      }
+      this.setOrClearParam(url, this.html, 'h');
+      this.setOrClearParam(url, this.css, 'c');
+      this.setOrClearParam(url, this.js, 'j');
       history.replaceState({}, '', url);
     },
     loadUrlParams: function () {
@@ -112,6 +121,9 @@ export default {
         '<!DOCTYPE html>',
         '<html>',
         '  <head>',
+        '    <meta charset="UTF-8" />',
+        '    <link rel="icon" href="/fiddle/favicon.ico" />',
+        '    <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
         '    <title>Fiddle Frame</title>',
         '  </head>',
         '  <body>',
@@ -126,9 +138,11 @@ export default {
   watch: {
     html: function () {
       this.setUrlParams();
+      this.autoRun();
     },
     css: function () {
       this.setUrlParams();
+      this.autoRun();
     },
     js: function () {
       this.setUrlParams();

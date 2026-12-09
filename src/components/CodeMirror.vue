@@ -7,6 +7,7 @@ import { acceptCompletion } from '@codemirror/autocomplete';
 import { css as codeMirrorCss } from '@codemirror/lang-css';
 import { html as codeMirrorHtml } from '@codemirror/lang-html';
 import { javascript as codeMirrorJs } from '@codemirror/lang-javascript';
+import { Prec } from '@codemirror/state';
 import { keymap } from '@codemirror/view';
 import {
   basicSetup,
@@ -29,7 +30,10 @@ export default {
       default: 'html'
     }
   },
-  emits: ['update:modelValue'],
+  emits: [
+    'run',
+    'update:modelValue'
+  ],
   methods: {
     initializeCodeMirror: function () {
       const languageMap = {
@@ -43,12 +47,19 @@ export default {
         extensions: [
           basicSetup,
           languageMap[this.language](),
-          keymap.of([
+          Prec.highest(keymap.of([
+            {
+              key: 'Ctrl-Enter',
+              run: () => {
+                this.$emit('run');
+                return true;
+              }
+            },
             {
               key: 'Tab',
               run: acceptCompletion
             }
-          ]),
+          ])),
           EditorView.updateListener.of((update) => {
             if (update.docChanged) {
               this.$emit('update:modelValue', this.mirror.state.doc.toString());
