@@ -100,7 +100,7 @@ export default {
   .cm-gutters { background: var(--background); }
   .cm-activeLineGutter { background: var(--light-text); }
   .cm-activeLine { background-color: #CCEEFF87; }
-  .cm-scroller { border-radius: 0px 29px 29px; }
+  .cm-scroller { border-radius: 0px; }
   .hljs { background: var(--background); }
   ::selection,
   ::-moz-selection {
@@ -122,7 +122,7 @@ export default {
   .cm-panels { background-color: var(--code-mirror-gutter); }
   .cm-panels-bottom {
     border-color: transparent;
-    border-radius: 0px 9px 25px 25px;
+    border-radius: 0px;
     margin-top: 3px;
   }
   .cm-search {
@@ -138,7 +138,7 @@ export default {
       height: 15px;
       border: 2px solid rebeccapurple;
       background: var(--toolbar-background);
-      border-radius: 0px 5px 5px;
+      border-radius: 0px;
       vertical-align: text-bottom;
       &:checked {
         background: rebeccapurple;
@@ -148,13 +148,16 @@ export default {
   .cm-textfield {
     background: var(--hljs-comment);
     border-color: transparent;
-    border-radius: 0px 4px 4px 4px;
-    color: var(--button-fg);
+    border-radius: 0px;
+    color: var(--button-bg);
+    &::placeholder {
+      color: var(--button-fg);
+    }
   }
   .cm-button {
     background: var(--button-bg);
     border-color: transparent;
-    border-radius: 0px 4px 4px 4px;
+    border-radius: 0px;
     color: var(--button-fg);
     &:focus,
     &:hover {

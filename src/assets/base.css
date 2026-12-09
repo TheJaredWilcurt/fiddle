@@ -1,7 +1,11 @@
 :root {
   --bg: #18202A;
   --text: #CCD;
+  --light-text: var(--text);
   --header: #000B18;
+  --button-bg: var(--bg);
+  --button-fg: var(--text);
+  --code-mirror-gutter: #212933;
 
   --header-height: 30px;
   --default-height: calc(50vh - var(--header-height));
