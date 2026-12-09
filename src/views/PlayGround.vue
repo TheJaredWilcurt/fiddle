@@ -104,7 +104,7 @@ export default {
       if (j) {
         this.js = this.urlDecode(j);
       }
-    },
+    }
   },
   computed: {
     page: function () {
