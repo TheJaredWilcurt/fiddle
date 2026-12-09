@@ -1,0 +1,15 @@
+:root {
+  --bg: #223;
+  --text: #CCD;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
