@@ -28,31 +28,33 @@
 *::after {
   box-sizing: border-box;
 }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: sans-serif;
-}
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  background: var(--header);
-}
-h1 {
-  margin: 0;
-}
-button {
-  border-radius: 0px;
-  background: transparent;
-  border: 2px solid var(--text);
-  padding: 4px 10px;
-  color: var(--text);
-  &:hover {
-    background: #FFF4;
+/* just override normalize so I don't have to deal with Vite nonsense */
+html {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: sans-serif;
   }
-  &:focus {
-    background: #FFF2;
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: var(--header);
+  }
+  h1 {
+    margin: 0;
+  }
+  button {
+    border-radius: 0px;
+    background: transparent;
+    border: 2px solid var(--text);
+    padding: 4px 10px;
+    color: var(--text);
+    &:hover {
+      background: #FFF4;
+    }
+    &:focus {
+      background: #FFF2;
+    }
   }
 }
