@@ -1,32 +1,34 @@
 <template>
-  <div>
-    <header>
-      <h1>{{ APP_NAME }}</h1>
-      <button @click="cache">Run</button>
-    </header>
-    <div class="playground-group">
-      <CodeMirror
-        v-model="html"
-        id="html-input"
-        language="html"
-        @run="cache"
-      />
-      <CodeMirror
-        v-model="css"
-        id="css-input"
-        language="css"
-        @run="cache"
-      />
-    </div>
-    <div class="playground-group">
-      <CodeMirror
-        v-model="js"
-        id="js-input"
-        language="js"
-        @run="cache"
-      />
-      <iframe :srcdoc="cached" resize></iframe>
-    </div>
+  <div class="playground-group">
+    <CodeMirror
+      v-model="html"
+      id="html-input"
+      language="html"
+      placeholder="<h1>Hello World</h1>"
+      @run="cache"
+    />
+    <CodeMirror
+      v-model="css"
+      id="css-input"
+      language="css"
+      :placeholder="'body {\r\n  color: salmon;\r\n}'"
+      @run="cache"
+    />
+  </div>
+  <div class="playground-group">
+    <CodeMirror
+      v-model="js"
+      id="js-input"
+      language="js"
+      placeholder="console.clear();"
+      @run="cache"
+    />
+    <iframe
+      aria-label="Playground preview"
+      resize
+      :srcdoc="cached"
+      :key="keyIndex"
+    ></iframe>
   </div>
 </template>
 
@@ -38,10 +40,7 @@ import {
   zlibSync
 } from 'fflate';
 
-import {
-  APP_NAME,
-  END_SCRIPT
-} from '@/helpers/constants.js';
+import { END_SCRIPT } from '@/helpers/constants.js';
 
 import CodeMirror from '@/components/CodeMirror.vue';
 
@@ -50,11 +49,10 @@ export default {
   components: {
     CodeMirror
   },
-  constants: {
-    APP_NAME
-  },
+  emits: ['empty'],
   data: function () {
     return {
+      keyIndex: 1,
       html: '',
       css: '',
       js: '',
@@ -65,10 +63,22 @@ export default {
     cache: function () {
       this.cached = this.page;
     },
+    forceCache: function () {
+      this.cache();
+      this.keyIndex++;
+    },
     autoRun: function () {
       if (!this.js) {
         this.cache();
       }
+    },
+    emitEmpty: function () {
+      const isEmpty = (
+        !this.html &&
+        !this.css &&
+        !this.js
+      );
+      this.$emit('empty', isEmpty);
     },
     urlEncode: function (data) {
       const buffer = strToU8(data);
@@ -139,18 +149,22 @@ export default {
     html: function () {
       this.setUrlParams();
       this.autoRun();
+      this.emitEmpty();
     },
     css: function () {
       this.setUrlParams();
       this.autoRun();
+      this.emitEmpty();
     },
     js: function () {
       this.setUrlParams();
+      this.emitEmpty();
     }
   },
   created: function () {
     this.loadUrlParams();
     this.cache();
+    this.emitEmpty();
   }
 };
 </script>
@@ -160,6 +174,15 @@ export default {
   display: flex;
   > * {
     width: 50%;
+  }
+}
+@media (width < 600px) {
+  .playground-group {
+    --default-height: calc(25vh - 20px);
+    flex-direction: column;
+    > * {
+      width: 100%;
+    }
   }
 }
 </style>

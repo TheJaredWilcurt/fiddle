@@ -1,18 +1,19 @@
 :root {
-  --bg: #223;
+  --bg: #18202A;
   --text: #CCD;
-  --header: #334;
+  --header: #000B18;
 
-  --default-height: 320px;
+  --header-height: 30px;
+  --default-height: calc(50vh - var(--header-height));
 
   /* Syntax highlighting colors */
-  --syntax-comment: hsl(from rebeccapurple h 20% 45% / alpha);
-  --syntax-keyframes: hsl(from rebeccapurple h s calc(l + 12) / alpha);
-  --syntax-number: hsl(from rebeccapurple calc(h + 180) s calc(l - 12) / alpha);
-  --syntax-number-darker: hsl(from var(--hljs-number) h s calc(l - 6) / alpha);
-  --syntax-string: hsl(from rebeccapurple calc(h + 310) s 50% / alpha);
-  --syntax-symbol: hsl(from rebeccapurple calc(h + 80) s 40% / alpha);
-  --syntax-tag: hsl(from rebeccapurple calc(h + 50) calc(s + 5) 43% / alpha);
+  --syntax-comment: #6D88AC;
+  --syntax-keyframes: #D05DAA;
+  --syntax-number: #93C562;
+  --syntax-number-darker: #639532;
+  --syntax-string: #6688CC;
+  --syntax-symbol: #CD6A7A;
+  --syntax-tag: #A171D0;
 
   --hljs-keyframes: var(--syntax-keyframes);
   --hljs-comment: var(--syntax-comment);
@@ -33,23 +34,29 @@ html {
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: sans-serif;
+    font-family: Century Gothic, sans-serif;
   }
   header {
     display: flex;
     align-items: center;
     justify-content: space-around;
+    height: var(--header-height);
     background: var(--header);
   }
   h1 {
     margin: 0;
+    font-size: 20px;
+    font-weight: 100;
   }
   button {
+    height: 100%;
     border-radius: 0px;
     background: transparent;
     border: 2px solid var(--text);
-    padding: 4px 10px;
+    padding-left: 10px;
+    padding-right: 10px;
     color: var(--text);
+    font-weight: 100;
     &:hover {
       background: #FFF4;
     }
