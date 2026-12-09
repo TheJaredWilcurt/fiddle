@@ -1,4 +1,4 @@
-/* eslint-disable import-x/no-extraneous-dependencies */
+/* eslint-disable import-x/no-extraneous-dependencies,import-x/no-unresolved */
 
 import { fileURLToPath, URL } from 'node:url';
 
