@@ -9,6 +9,7 @@
       :style="stylize(name)"
       :title="name"
       @click="show = false"
+      :key="name"
     ></button>
   </div>
   <div v-else>
@@ -36,7 +37,7 @@ export default {
         '--syntax-string',
         '--text',
         '--syntax-number',
-        '--syntax-number-darker',
+        '--syntax-number-darker'
       ]
     };
   },
