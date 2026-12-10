@@ -11,7 +11,7 @@
       v-model="css"
       id="css-input"
       language="css"
-      :placeholder="'body {\r\n  color: salmon;\r\n}'"
+      :placeholder="'body {\r\n  color: papayawhip;\r\n}'"
       @run="cache"
     />
   </div>
@@ -95,33 +95,48 @@ export default {
       }
       return decodeURIComponent(escape(binary));
     },
-    setOrClearParam: function (url, value, key) {
-      if (value) {
-        url.searchParams.set(key, this.urlEncode(value));
-      } else {
-        url.searchParams.delete(key);
-      }
-    },
     setUrlParams: function () {
       const url = new URL(window.location);
-      this.setOrClearParam(url, this.html, 'h');
-      this.setOrClearParam(url, this.css, 'c');
-      this.setOrClearParam(url, this.js, 'j');
+
+      if (this.html || this.css || this.js) {
+        let value = {};
+        if (this.html) {
+          value.h = this.html;
+        }
+        if (this.css) {
+          value.c = this.css;
+        }
+        if (this.js) {
+          value.j = this.js;
+        }
+        value = JSON.stringify(value);
+        url.searchParams.set('v', this.urlEncode(value));
+      } else {
+        url.searchParams.delete('v');
+      }
+
       history.replaceState({}, '', url);
     },
     loadUrlParams: function () {
       const url = new URL(window.location);
-      const h = url.searchParams.get('h');
-      const c = url.searchParams.get('c');
-      const j = url.searchParams.get('j');
-      if (h) {
-        this.html = this.urlDecode(h);
+      const v = url.searchParams.get('v');
+
+      let value = '{}';
+      if (v) {
+        value = this.urlDecode(v);
       }
-      if (c) {
-        this.css = this.urlDecode(c);
+
+      try {
+        value = JSON.parse(value);
+      } catch {
+        console.log('v URL param invalid');
       }
-      if (j) {
-        this.js = this.urlDecode(j);
+
+      if (value?.h || value?.c || value?.j) {
+        const { h, c, j } = value;
+        this.html = h || '';
+        this.css = c || '';
+        this.js = j || '';
       }
     }
   },

@@ -1,10 +1,13 @@
 <template>
   <header>
     <h1><a href="/fiddle">{{ APP_NAME }}</a></h1>
+
+    <ColorBubbles v-if="isLocal" />
+
     <div class="header-controls">
       <a
         v-if="showPresets"
-        href="/fiddle?h=eNqzScksU8hMsVVKLChQsuNSUPBIzcnJ11GorlbITS0uTkxPVaitBQrbZOYVlJYolOnm5qek5tgqQSWBWmz0gUbYAQBEFhcw&j=eNo9jDsOwjAQRHufYiQKJwV2n1Scgtokm2DAH63XUES%2BOwQhqpn3iudDTizYMDE5oVPOaFg4BeirSC6DtTXm%2B2qmFOyzkp19kf0YKuF44fQqxOZW9KjUP9FtCpiduAFLjZP4FNH12C3AJJXjD4BApbiVBuhz4sesv7qNn2mq9SakGqXTB5ez7sc3Qsg3aw%3D%3D&c=eNpzyMwtyC8qUVDPKCkpKLbS1y%2FNK8hO10vOz9UvTyxJLdJLLi7Wzy8t0U9JLMrWy83MAwmoW3MBAEeOE%2FY%3D"
+        href="/fiddle?v=eNptkL9uwyAQh1%2FlRAdsKTG740bt1jfowkINSUjMH8HhDBbv3rObdMqC4Md93%2BluYRfWs0HbGax%2Bl0zFKNlReoAvM01hB8sCzuSszgZqXfPB%2BlgQ5r0L2kyEPL43bBBkOrIdG8n6YV0MCYFfEGPuhSg%2B3s7dGJy4KzSpG3MWoaDQKt06Z%2F0a8IP0xF%2BJf%2BALjMlQ%2FWeMUOGUgntlnIuh3hnXS2ey2%2F%2BkcM%2FU5Loppf%2BXNMs6hlaoejgVP6INHpoWthggGSzJP1%2FwnL4H%2Fh3SpPlfXslJp%2FS17VwoHhv%2BRrvj7YHVX3N%2Fcco%3D"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -30,8 +33,13 @@
 <script>
 import { APP_NAME } from '@/helpers/constants.js';
 
+import ColorBubbles from '@/components/ColorBubbles.vue';
+
 export default {
   name: 'TheHeader',
+  components: {
+    ColorBubbles
+  },
   props: {
     showPresets: {
       type: Boolean,
@@ -41,6 +49,11 @@ export default {
   emits: ['run'],
   constants: {
     APP_NAME
+  },
+  computed: {
+    isLocal: function () {
+      return window.location.host.startsWith('localhost');
+    }
   }
 };
 </script>
