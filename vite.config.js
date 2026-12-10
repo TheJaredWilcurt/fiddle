@@ -56,7 +56,7 @@ const config = defineConfig({
               name: 'vue-options-api-constants-plugin'
             },
             {
-              test: /node_modules\/vue/,
+              test: /@vue/,
               name: 'vue'
             },
             {
