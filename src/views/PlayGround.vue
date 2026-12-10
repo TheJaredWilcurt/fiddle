@@ -142,7 +142,7 @@ export default {
         '    <script type="module">' + this.js + END_SCRIPT,
         '  </body>',
         '</html>'
-      ].join('');
+      ].join('\n');
     }
   },
   watch: {
