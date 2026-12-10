@@ -26,7 +26,7 @@
     <iframe
       aria-label="Playground preview"
       resize
-      :srcdoc="cached"
+      :src="cached"
       :key="keyIndex"
     ></iframe>
   </div>
@@ -61,7 +61,7 @@ export default {
   },
   methods: {
     cache: function () {
-      this.cached = this.page;
+      this.cached = 'data:text/html;base64,' + btoa(this.page);
     },
     forceCache: function () {
       this.cache();

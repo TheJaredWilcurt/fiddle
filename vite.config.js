@@ -10,7 +10,7 @@ import vueDevToolsAccessibility from 'vue-dev-tools-accessibility';
 const config = defineConfig({
   base: '/fiddle',
   build: {
-    sourcemap: true,
+    sourcemap: false,
     rolldownOptions: {
       output: {
         codeSplitting: {
