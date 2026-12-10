@@ -1,23 +1,25 @@
 :root {
   --bg: #18202A;
-  --text: #CCD;
+  --background: var(--bg);
+  --text: #7793B0;
   --light-text: var(--text);
-  --header: #000B18;
+  --header: #0B1622;
   --button-bg: var(--bg);
   --button-fg: var(--text);
   --code-mirror-gutter: #212933;
+  --border: var(--header);
 
   --header-height: 30px;
-  --default-height: calc(50vh - var(--header-height));
+  --default-height: calc(50vh - calc(var(--header-height) / 2));
 
   /* Syntax highlighting colors */
-  --syntax-comment: #6D88AC;
-  --syntax-keyframes: #D05DAA;
+  --syntax-comment: #A485B8;
+  --syntax-keyframes: #D56DB2;
   --syntax-number: #93C562;
-  --syntax-number-darker: #639532;
-  --syntax-string: #6688CC;
-  --syntax-symbol: #CD6A7A;
-  --syntax-tag: #A171D0;
+  --syntax-number-darker: #6BA036;
+  --syntax-string: #7191D0;
+  --syntax-symbol: #D17685;
+  --syntax-tag: #A87DD4;
 
   --hljs-keyframes: var(--syntax-keyframes);
   --hljs-comment: var(--syntax-comment);
@@ -67,5 +69,8 @@ html {
     &:focus {
       background: #FFF2;
     }
+  }
+  iframe {
+    border: 1px solid var(--border);
   }
 }
