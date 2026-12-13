@@ -17,7 +17,7 @@
     </p>
     <h3>AI Disclosure</h3>
     <p>No AI was used at any point in the creation of this site.</p>
-    <hr>
+    <hr />
     <p>
       Source available <a href="https://github.com/TheJaredWilcurt/fiddle">here</a>.
       MIT Licensed.
