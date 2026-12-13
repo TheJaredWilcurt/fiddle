@@ -26,6 +26,7 @@
         </svg>
       </a>
       <button @click="$emit('run')">Run</button>
+      <HelpModal />
     </div>
   </header>
 </template>
@@ -34,11 +35,13 @@
 import { APP_NAME } from '@/helpers/constants.js';
 
 import ColorBubbles from '@/components/ColorBubbles.vue';
+import HelpModal from '@/components/HelpModal.vue';
 
 export default {
   name: 'TheHeader',
   components: {
-    ColorBubbles
+    ColorBubbles,
+    HelpModal
   },
   props: {
     showPresets: {

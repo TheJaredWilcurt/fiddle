@@ -113,6 +113,7 @@ export default {
     background: var(--code-mirror-gutter);
     color: var(--light-text);
   }
+  .cm-placeholder { color: var(--button-fg); }
   .cm-content { background: var(--toolbar-background); }
   .cm-gutters { border-color: var(--background); }
   .cm-tooltip,
