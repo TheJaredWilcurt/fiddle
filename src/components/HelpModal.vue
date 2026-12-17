@@ -3,7 +3,11 @@
     class="help-modal-question-mark"
     href="#"
     title="About"
-    @click.prevent="$refs.dialog.showModal()"
+    role="button"
+    tabindex="0"
+    @click.prevent.stop="showModal"
+    @keyup.enter.stop="showModal"
+    @keydown.space.prevent.stop="showModal"
   >❔️</a>
   <dialog
     class="help-modal"
@@ -18,8 +22,8 @@
     <h3>AI Disclosure</h3>
     <p>No AI was used at any point in the creation of this site.</p>
     <hr />
-    <p>
-      Source available <a href="https://github.com/TheJaredWilcurt/fiddle">here</a>.
+    <p class="help-modal-small">
+      <a href="https://github.com/TheJaredWilcurt/fiddle">Source available on GitHub</a>.
       MIT Licensed.
       &copy;2026
     </p>
@@ -28,7 +32,12 @@
 
 <script>
 export default {
-  name: 'HelpModal'
+  name: 'HelpModal',
+  methods: {
+    showModal: function () {
+      this.$refs.dialog.showModal();
+    }
+  }
 };
 </script>
 
@@ -46,6 +55,12 @@ export default {
     color: var(--hljs-number);
     text-decoration: underline;
   }
+  button {
+    float: right;
+  }
+  h2 {
+    margin-top: 0px;
+  }
 }
 .help-modal-question-mark {
   opacity: 0.5;
@@ -54,5 +69,8 @@ export default {
     text-decoration: none;
     opacity: 1.0;
   }
+}
+.help-modal-small {
+  font-size: 90%;
 }
 </style>

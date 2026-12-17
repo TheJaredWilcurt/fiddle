@@ -7,7 +7,12 @@
     <div class="header-controls">
       <a
         v-if="showPresets"
-        href="/fiddle?v=eNptkL9uwyAQh1%2FlRAdsKTG740bt1jfowkINSUjMH8HhDBbv3rObdMqC4Md93%2BluYRfWs0HbGax%2Bl0zFKNlReoAvM01hB8sCzuSszgZqXfPB%2BlgQ5r0L2kyEPL43bBBkOrIdG8n6YV0MCYFfEGPuhSg%2B3s7dGJy4KzSpG3MWoaDQKt06Z%2F0a8IP0xF%2BJf%2BALjMlQ%2FWeMUOGUgntlnIuh3hnXS2ey2%2F%2BkcM%2FU5Loppf%2BXNMs6hlaoejgVP6INHpoWthggGSzJP1%2FwnL4H%2Fh3SpPlfXslJp%2FS17VwoHhv%2BRrvj7YHVX3N%2Fcco%3D"
+        :href="URL"
+        role="button"
+        tabindex="0"
+        @click.prevent.stop="loadVuePreset"
+        @keyup.enter.stop="loadVuePreset"
+        @keydown.space.prevent.stop="loadVuePreset"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -37,6 +42,8 @@ import { APP_NAME } from '@/helpers/constants.js';
 import ColorBubbles from '@/components/ColorBubbles.vue';
 import HelpModal from '@/components/HelpModal.vue';
 
+const URL = '/fiddle?v=eNptkL9uwyAQh1%2FlRAdsKTG740bt1jfowkINSUjMH8HhDBbv3rObdMqC4Md93%2BluYRfWs0HbGax%2Bl0zFKNlReoAvM01hB8sCzuSszgZqXfPB%2BlgQ5r0L2kyEPL43bBBkOrIdG8n6YV0MCYFfEGPuhSg%2B3s7dGJy4KzSpG3MWoaDQKt06Z%2F0a8IP0xF%2BJf%2BALjMlQ%2FWeMUOGUgntlnIuh3hnXS2ey2%2F%2BkcM%2FU5Loppf%2BXNMs6hlaoejgVP6INHpoWthggGSzJP1%2FwnL4H%2Fh3SpPlfXslJp%2FS17VwoHhv%2BRrvj7YHVX3N%2Fcco%3D';
+
 export default {
   name: 'TheHeader',
   components: {
@@ -51,7 +58,13 @@ export default {
   },
   emits: ['run'],
   constants: {
-    APP_NAME
+    APP_NAME,
+    URL
+  },
+  methods: {
+    loadVuePreset: function () {
+      window.location.href = URL;
+    },
   },
   computed: {
     isLocal: function () {
