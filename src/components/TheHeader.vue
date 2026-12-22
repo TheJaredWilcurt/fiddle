@@ -1,6 +1,6 @@
 <template>
   <header>
-    <h1><a href="/fiddle">{{ APP_NAME }}</a></h1>
+    <h1 title="TheJaredWilcurt Fiddle"><a href="/fiddle">{{ APP_NAME }}</a></h1>
 
     <ColorBubbles v-if="isLocal" />
 
