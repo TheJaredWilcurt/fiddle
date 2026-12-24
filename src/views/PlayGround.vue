@@ -1,5 +1,8 @@
 <template>
-  <div class="playground-group">
+  <div
+    class="playground-group"
+    :class="'playground-' + layout"
+  >
     <CodeMirror
       v-model="html"
       id="html-input"
@@ -14,8 +17,6 @@
       :placeholder="'body {\r\n  color: papayawhip;\r\n}'"
       @run="cache"
     />
-  </div>
-  <div class="playground-group">
     <CodeMirror
       v-model="js"
       id="js-input"
@@ -48,6 +49,12 @@ export default {
   name: 'HomePage',
   components: {
     CodeMirror
+  },
+  props: {
+    layout: {
+      type: String,
+      default: undefined
+    }
   },
   emits: ['empty'],
   data: function () {
@@ -187,8 +194,33 @@ export default {
 <style>
 .playground-group {
   display: flex;
+  flex-wrap: wrap;
   > * {
-    width: 50%;
+    min-width: 50%;
+  }
+}
+.playground-wide {
+  height: 100%;
+  > * {
+    min-width: 33.333333333%;
+    max-width: 33.333333333%;
+  }
+  iframe {
+    max-width: 100%;
+    width: 100%;
+    height: 100vh;
+  }
+}
+.playground-tall {
+  flex-direction: column;
+  height: 100%;
+  > * {
+    min-height: calc(calc(calc(100vh - var(--header-height)) / 3) - 0px);
+    max-height: calc(calc(calc(100vh - var(--header-height)) / 3) - 0px);
+    min-width: 100px;
+  }
+  iframe {
+    height: 100%;
   }
 }
 @media (width < 600px) {

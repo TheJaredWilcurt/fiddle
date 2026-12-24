@@ -61,6 +61,15 @@ export default {
   h2 {
     margin-top: 0px;
   }
+  h3 {
+    margin: 26px 0px 10px;
+  }
+  p {
+    margin: 12px 0px 22px;
+    &:last-of-type {
+      margin-bottom: 0px;
+    }
+  }
 }
 .help-modal-question-mark {
   opacity: 0.5;

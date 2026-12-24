@@ -9,7 +9,7 @@
     <div class="header-controls">
       <a
         v-if="showPresets"
-        :href="URL"
+        :href="VUE_URL"
         role="button"
         tabindex="0"
         @click.prevent.stop="loadVuePreset"
@@ -33,6 +33,7 @@
         </svg>
       </a>
       <button @click="$emit('run')">Run</button>
+      <LayoutSwapper @layout-changed="$emit('layoutChanged', $event)" />
       <HelpModal />
     </div>
   </header>
@@ -43,14 +44,16 @@ import { APP_NAME } from '@/helpers/constants.js';
 
 import ColorBubbles from '@/components/ColorBubbles.vue';
 import HelpModal from '@/components/HelpModal.vue';
+import LayoutSwapper from '@/components/LayoutSwapper.vue';
 
-const URL = '/fiddle?v=eNptkL9uwyAQh1%2FlRAdsKTG740bt1jfowkINSUjMH8HhDBbv3rObdMqC4Md93%2BluYRfWs0HbGax%2Bl0zFKNlReoAvM01hB8sCzuSszgZqXfPB%2BlgQ5r0L2kyEPL43bBBkOrIdG8n6YV0MCYFfEGPuhSg%2B3s7dGJy4KzSpG3MWoaDQKt06Z%2F0a8IP0xF%2BJf%2BALjMlQ%2FWeMUOGUgntlnIuh3hnXS2ey2%2F%2BkcM%2FU5Loppf%2BXNMs6hlaoejgVP6INHpoWthggGSzJP1%2FwnL4H%2Fh3SpPlfXslJp%2FS17VwoHhv%2BRrvj7YHVX3N%2Fcco%3D';
+const VUE_URL = '/fiddle/?v=eNptkbtuwzAMRX%2BFUAcnQGztblq06NCic4EsXhRJjpXoBYlKEBj%2B99J5dGkWPSjey0NxZANr2VqZIxj10jERY8deOw%2Fwpa0NKxhHcDpnsdMwTXN8bXwsCMfaBaUtSW7PF9makxPtbMUk%2Bb4ZF0NCqAbEmFvOfwb9LZJWG2NlSdjI4HhvlLKa98FjbmTO1XPn%2FwmLj4fdJf0kUKc5j4eCXIl0aJzxd2Hnt0GdYZxJZ8e6F87Ycwsf2mNJZ%2FgMOBi5gix8rrNOpicVNUbEeyK%2B1R1BJk2F3mOECfoU3COUY9HUb8b50Ojs6m0KJ%2FJs9jeWP5PFBUgJFC30xUs0wcNieeUESJrY%2FP0G9x9vodqEZFV1jU%2FkSSvhLhsXisdF9UTzqpYUZ9MvAQOdFA%3D%3D';
 
 export default {
   name: 'TheHeader',
   components: {
     ColorBubbles,
-    HelpModal
+    HelpModal,
+    LayoutSwapper
   },
   props: {
     showPresets: {
@@ -58,14 +61,17 @@ export default {
       default: false
     }
   },
-  emits: ['run'],
+  emits: [
+    'layoutChanged',
+    'run'
+  ],
   constants: {
     APP_NAME,
-    URL
+    VUE_URL
   },
   methods: {
     loadVuePreset: function () {
-      window.location.href = URL;
+      window.location.href = VUE_URL;
     }
   },
   computed: {

@@ -181,4 +181,9 @@ export default {
   .\00037Cm { color: var(--hljs-comment); font-style: italic; }
   .\00037Cn { color: inherit; }
 }
+
+.playground-tall .code-mirror-playground.code-mirror-playground .cm-editor {
+  height: 100%;
+  resize: horizontal;
+}
 </style>

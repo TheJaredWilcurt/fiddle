@@ -11,6 +11,7 @@
 
   --header-height: 30px;
   --default-height: calc(50vh - calc(var(--header-height) / 2));
+  --top-height: var(--default-height);
 
   /* Syntax highlighting colors */
   --syntax-comment: #A485B8;
@@ -69,6 +70,10 @@ html {
     &:focus {
       background: #FFF2;
     }
+  }
+  main {
+    height: 100%;
+    max-height: calc(100vh - var(--header-height));
   }
   iframe {
     border: 1px solid var(--border);

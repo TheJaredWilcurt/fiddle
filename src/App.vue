@@ -1,10 +1,12 @@
 <template>
   <TheHeader
     :showPresets="isEmpty"
+    @layout-changed="layout = $event"
     @run="runCache"
   />
   <main>
     <PlayGround
+      :layout="layout"
       @empty="isEmpty = $event"
       ref="playground"
     />
@@ -23,7 +25,8 @@ export default {
   },
   data: function () {
     return {
-      isEmpty: false
+      isEmpty: false,
+      layout: undefined
     };
   },
   methods: {
