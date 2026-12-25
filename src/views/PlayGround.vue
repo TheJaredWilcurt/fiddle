@@ -220,7 +220,8 @@ export default {
     min-width: 100px;
   }
   iframe {
-    height: 100%;
+    max-height: calc(100vh - var(--header-height));
+    min-height: calc(100vh - var(--header-height));
   }
 }
 @media (width < 600px) {

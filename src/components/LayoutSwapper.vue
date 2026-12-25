@@ -1,7 +1,7 @@
 <template>
   <button
-    v-if="selected !== QUAD"
     class="layout-swapper-quad"
+    :class="{ 'layout-swapper-selected': selected === QUAD }"
     title="Change to quad layout"
     @click="setSelected(QUAD)"
   >
@@ -16,7 +16,7 @@
   </button>
 
   <button
-    v-if="selected !== WIDE"
+    :class="{ 'layout-swapper-selected': selected === WIDE }"
     class="layout-swapper-wide"
     title="Change to top layout"
     @click="setSelected(WIDE)"
@@ -29,9 +29,8 @@
     <div class="layout-swapper-box"></div>
   </button>
 
-  <!--
   <button
-    v-if="selected !== TALL"
+    :class="{ 'layout-swapper-selected': selected === TALL }"
     class="layout-swapper-tall"
     title="Change to side layout"
     @click="setSelected(TALL)"
@@ -43,7 +42,6 @@
     </div>
     <div class="layout-swapper-box"></div>
   </button>
-  -->
 </template>
 
 <script>
@@ -95,6 +93,9 @@ export default {
   height: 7px;
   width: 7px;
   border-radius: 0px;
+}
+.layout-swapper-selected .layout-swapper-box {
+  background: var(--syntax-tag);
 }
 
 .layout-swapper-quad,
